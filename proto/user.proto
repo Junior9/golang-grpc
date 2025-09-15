@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package grpc;
+
+option go_package = "github.com/Junior9/shop-grpc-go";
+
+service UserProtoService {
+  rpc CreateUser (CreateUserRequest) returns (GetUserResponse) {}
+  rpc GetUserById (GetUserIdRequest) returns (GetUserResponse) {}
+  rpc DeleteUserById (GetUserIdRequest) returns (DeleteUserIdResponse){}
+}
+
+message CreateUserRequest {
+  string name = 1;
+  string email = 2;
+  string password = 3;
+}
+
+message GetUserIdRequest {
+    string id = 1;
+}
+
+message GetUserResponse {
+    string id = 1;
+    string name = 2;
+    string email = 3;
+}
+  
+message DeleteUserIdResponse {
+    string status = 1;
+}
